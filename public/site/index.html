@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СЗТК — Официальные поставки Sidel, Tetra Pak, GEA | Промышленный инжиниринг и AI</title>
+    <meta name="description" content="ООО СЗТК — комплексный инжиниринг, поставка запчастей Sidel, Tetra Pak, GEA и внедрение Искусственного Интеллекта в производство. Свыше 2500 решений.">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --blue-corp: #003366; --blue-light: #004a99; --accent-yellow: #ffc107; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; color: #333; background-color: #fcfcfc; }
+        
+        /* --- ШАПКА --- */
+        .navbar { background-color: var(--blue-corp) !important; padding: 15px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .logo-placeholder { width: 130px; height: 50px; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--blue-corp); border-radius: 4px; text-decoration: none; letter-spacing: 1px; }
+        .nav-link { font-weight: 500; color: rgba(255,255,255,0.95) !important; transition: 0.3s; }
+        .nav-link:hover { color: var(--accent-yellow) !important; }
+        .nav-btn-yellow { background-color: var(--accent-yellow) !important; color: #000 !important; font-weight: 700 !important; border-radius: 6px; transition: 0.3s; border: none; }
+        .nav-btn-yellow:hover { background-color: #ffca2c !important; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4); }
+
+        /* --- HERO SLIDER --- */
+        .hero-slider .carousel-item { 
+            height: 85vh; 
+            min-height: 550px; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        
+        .hero-video { 
+            position: absolute; 
+            top: 50%; left: 50%; 
+            min-width: 100%; min-height: 100%; 
+            width: auto; height: auto; 
+            transform: translate(-50%, -50%); 
+            z-index: 0; 
+            object-fit: cover; 
+            filter: brightness(0.65); 
+        }
+        
+        .carousel-caption { 
+            position: absolute; 
+            top: 50%; left: 50%; 
+            transform: translate(-50%, -50%); 
+            z-index: 2; 
+            text-align: center; 
+            width: 100%;
+            max-width: 900px; 
+            padding: 0 20px;
+            bottom: auto; 
+        }
+
+        .carousel-caption h1 {
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .carousel-caption p {
+            font-size: 1.25rem;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider .carousel-item { height: 70vh; min-height: 400px; }
+            .carousel-caption h1 { font-size: 1.8rem; }
+            .carousel-caption p { font-size: 1rem; }
+            .carousel-caption {
+                background: rgba(0, 51, 102, 0.6);
+                padding: 30px;
+                border-radius: 15px;
+                backdrop-filter: blur(5px);
+            }
+        }
+
+        /* --- КАРТОЧКИ УСЛУГ --- */
+        .card-service { 
+            border: none; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            transition: all 0.4s ease; 
+            height: 100%; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            background: #fff; 
+        }
+        .card-service:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .service-img { height: 220px; background-size: cover; background-position: center; transition: 0.5s; }
+        .card-service:hover .service-img { transform: scale(1.05); }
+        .brand-link { color: var(--blue-light); text-decoration: none; font-weight: 600; border-bottom: 1px dotted var(--blue-light); }
+
+        /* --- КОНТАКТЫ (АБСТРАКТНЫЙ ФОН) --- */
+        .contact-wrap { 
+            position: relative; 
+            padding: 100px 0; 
+            /* Абстрактный геометрический фон (Темно-синий полигональный) */
+            background: url('https://images.unsplash.com/photo-1534224039826-c7a0eda0e6b3?q=80&w=1920') center/cover fixed; 
+        }
+        .contact-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 20, 40, 0.7); } /* Легкое затемнение абстракции */
+        .contact-form-card { position: relative; z-index: 5; background: #fff; border-radius: 16px; border: 1px solid rgba(0,0,0,0.05); }
+        
+        #drop-zone { 
+            border: 2px dashed #cbd5e1; 
+            padding: 30px; 
+            text-align: center; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            background: #f8fbff; 
+            transition: 0.3s;
+        }
+        #drop-zone:hover, #drop-zone.dragover { border-color: var(--blue-corp); background: #eef6ff; }
+
+        /* --- ПОДВАЛ --- */
+        footer { background: #0b1622; color: #fff; padding: 70px 0 20px; font-size: 0.95rem; }
+        footer h5 { color: var(--accent-yellow); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        footer .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 12px; transition: 0.3s; }
+        footer .footer-link:hover { color: #fff; transform: translateX(5px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+    <img src="/img/logo-sztk.png" alt="СЗТК" style="height: 50px; width: auto; display: block;">
+</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border: none;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link px-3" href="/">Главная</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="/about">О компании</a></li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Услуги</a>
+                    <ul class="dropdown-menu shadow border-0" style="border-radius: 10px;">
+                        <li><a class="dropdown-item py-2" href="/services/equipment">Оборудование и запчасти</a></li>
+                        <li><a class="dropdown-item py-2" href="/services/modernization">Модернизация производств</a></li>
+                        <li><a class="dropdown-item py-2" href="/services/engineering">Инжиниринг</a></li>
+                        <li><a class="dropdown-item py-2" href="/services/ai-solutions">Решения с AI</a></li>
+                        <li><a class="dropdown-item py-2" href="/services/service-support">Сервис и техподдержка</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Бренды</a>
+                    <ul class="dropdown-menu shadow border-0" style="border-radius: 10px;">
+                        <li><a class="dropdown-item py-2" href="/brands/sidel">Sidel</a></li>
+                        <li><a class="dropdown-item py-2" href="/brands/tetra-pak">Tetra Pak</a></li>
+                        <li><a class="dropdown-item py-2" href="/brands/gea">GEA</a></li>
+                        <li><a class="dropdown-item py-2" href="/brands/spirax-sarco">Spirax Sarco</a></li>
+                        <li><a class="dropdown-item py-2 fw-bold text-primary" href="/brands">Все 500+ брендов</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-lg-4 mt-3 mt-lg-0"><a class="nav-link nav-btn-yellow px-4 shadow-sm" href="#contact">Запрос цены</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-slider">
+    <div id="hero" class="carousel slide carousel-fade">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <video autoplay muted loop playsinline class="hero-video" poster="/img/blank.jpg">
+                    <source src="/videoplayback.mp4" type="video/mp4">
+                </video>
+                
+                <div class="container h-100 position-relative">
+                    <div class="carousel-caption">
+                        <h1 class="display-4">Масштабный инжиниринг и поставки</h1>
+                        <p class="lead">Комплексные решения для пищевой промышленности на базе Sidel, Tetra Pak, GEA и еще более 500 мировых брендов.</p>
+                        <a href="#services" class="btn btn-warning btn-lg fw-bold px-5 mt-3 shadow">Наши компетенции</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="services" class="py-5">
+    <div class="container py-4">
+        <h2 class="fw-bold text-blue mb-5 fs-1 text-center">Наши сервисы и направления</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-service">
+                    <div class="service-img" style="background-image: url('/img/supply.webp');" title="Линия розлива"></div>
+                    <div class="p-4 d-flex flex-column h-100">
+                        <h4 class="fw-bold">Поставки оборудования</h4>
+                        <p class="small text-muted mb-4">Обеспечиваем заводы агрегатами <a href="/brands/gea" class="brand-link">GEA</a> и <a href="/brands/sidel" class="brand-link">Sidel</a>. Это малая часть списка брендов.</p>
+                        <a href="/services/equipment" class="btn btn-outline-primary w-100 mt-auto fw-bold">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-service">
+                    <div class="service-img" style="background-image: url('/img/spares.webp');" title="Запасные части"></div>
+                    <div class="p-4 d-flex flex-column h-100">
+                        <h4 class="fw-bold">Запасные части</h4>
+                        <p class="small text-muted mb-4">Оригинальные комплектующие для линий <a href="/brands/tetra-pak" class="brand-link">Tetra Pak</a>. Прямой импорт расходников.</p>
+                        <a href="/services/spare-parts" class="btn btn-outline-primary w-100 mt-auto fw-bold">Каталог запчастей</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-service" style="border-bottom: 5px solid var(--accent-yellow);">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=800');" title="Автоматизация"></div>
+                    <div class="p-4 d-flex flex-column h-100">
+                        <h4 class="fw-bold">Решения с AI</h4>
+                        <p class="small text-muted mb-4">Внедрение нейросетей для мониторинга износа подшипников и клапанов. Предиктивный ремонт.</p>
+                        <a href="/services/ai-solutions" class="btn btn-primary w-100 mt-auto fw-bold shadow-sm">Интеллект завода</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-service">
+                    <div class="service-img" style="background-image: url('/img/md.jpg');" title="Модернизация узлов"></div>
+                    <div class="p-4 d-flex flex-column h-100">
+                        <h4 class="fw-bold">Модернизация</h4>
+                        <p class="small text-muted mb-4">Обновление систем управления. Оптимизация узлов <a href="/brands/spirax-sarco" class="brand-link">Spirax Sarco</a>.</p>
+                        <a href="/services/modernization" class="btn btn-outline-primary w-100 mt-auto fw-bold">Проекты</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-service">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800');" title="Инжиниринг"></div>
+                    <div class="p-4 d-flex flex-column h-100">
+                        <h4 class="fw-bold">Инжиниринг</h4>
+                        <p class="small text-muted mb-4">Проектирование систем на базе <a href="/brands/interpump" class="brand-link">Interpump</a> и <a href="/brands/endress-hauser" class="brand-link">Endress+Hauser</a>.</p>
+                        <a href="/services/engineering" class="btn btn-outline-primary w-100 mt-auto fw-bold">Техзадание</a>
+                    </div>
+                </div>
+            </div>
+             <div class="col-lg-4 col-md-6">
+                <div class="card card-service">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800');" title="Техподдержка"></div>
+                    <div class="p-4 d-flex flex-column h-100">
+                        <h4 class="fw-bold">Техподдержка</h4>
+                        <p class="small text-muted mb-4">Аварийные выезды и плановое ТО для бесперебойной работы ваших мощностей.</p>
+                        <a href="/services/service-support" class="btn btn-outline-primary w-100 mt-auto fw-bold">Служба сервиса</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <h2 class="fw-bold text-blue mb-4">Экспертиза СЗТК: От классической механики до нейронных сетей</h2>
+                <p>ООО «Северо-Западная Технологическая Компания» (СЗТК) — это флагман на рынке индустриальных инноваций России. Мы понимаем, что в 2026 году промышленный суверенитет и эффективность зависят от качества обслуживания высокотехнологичного парка машин. Основу нашего каталога составляют бренды-гиганты, такие как <strong>Sidel</strong>, <strong>Tetra Pak</strong> и <strong>GEA</strong>, однако важно акцентировать внимание на том, что это лишь малая часть — мы работаем более чем с 500 поставщиками компонентов автоматизации и гидравлики со всего мира.</p>
+                <p>Наши инженеры специализируются на критических узлах: от гомогенизаторов и сепараторов до сложных систем асептического розлива. Внедрение <strong>искусственного интеллекта</strong> в предиктивное обслуживание — наше уникальное преимущество. AI-алгоритмы анализируют потоковые данные с сенсоров <strong>Endress+Hauser</strong>, позволяя предсказать поломку насосов <strong>Interpump</strong> или запорной арматуры <strong>Spirax Sarco</strong> задолго до возникновения аварии.</p>
+                <p>Модернизация производства сегодня — это не просто замена старой детали на новую. Это переосмысление всей логики управления. Мы осуществляем перелинковку всех систем завода в единую цифровую среду, обеспечивая прозрачность ОЕЕ (общей эффективности оборудования). Работая с СЗТК, вы получаете доступ к глобальной базе знаний по обслуживанию импортных линий в условиях любых рыночных ограничений.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="fw-bold text-blue mb-4">Вопросы и ответы</h2>
+                <div class="accordion shadow-sm" id="faq">
+                    <div class="accordion-item border-0 mb-3 rounded overflow-hidden">
+                        <h2 class="accordion-header"><button class="accordion-button fw-bold" data-bs-toggle="collapse" data-bs-target="#f1">Вы работаете только с брендами из меню?</button></h2>
+                        <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                            <div class="accordion-body bg-light">Нет, бренды Sidel, Tetra Pak и GEA — ключевые, но мы поставляем компоненты более чем 500 мировых производителей.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 mb-3 rounded overflow-hidden">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" data-bs-toggle="collapse" data-bs-target="#f2">Что дает внедрение AI на заводе?</button></h2>
+                        <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body bg-light">AI снижает затраты на ремонт на 30% за счет прогнозирования поломок и оптимизации энергопотребления.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 mb-3 rounded overflow-hidden">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" data-bs-toggle="collapse" data-bs-target="#f3">Как быстро доставляются запчасти?</button></h2>
+                        <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body bg-light">Срок зависит от сложности узла, но благодаря прямым каналам мы обеспечиваем минимально возможные сроки в РФ.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                
+                <img src="/img/spares1.jpg" class="img-fluid rounded-4 shadow-lg" alt="Запасные части">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-wrap">
+    <div class="contact-overlay"></div>
+    <div class="container contact-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="contact-form-card p-5 shadow-lg">
+                    <h2 class="fw-bold text-center mb-4">Техническая заявка</h2>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6"><input type="text" class="form-control" placeholder="ФИО контактного лица"></div>
+                            <div class="col-md-6"><input type="email" class="form-control" placeholder="Рабочий Email"></div>
+                            <div class="col-12"><textarea class="form-control" rows="4" placeholder="Список запчастей / описание задачи"></textarea></div>
+                            <div class="col-12">
+                                <div id="drop-zone">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#003366" class="bi bi-cloud-upload mb-2" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M4.406 1.342A5.53 5.53 0 0 1 8 0c2.69 0 4.923 2 5.166 4.579C14.758 4.804 16 6.137 16 7.773 16 9.569 14.502 11 12.687 11H10a.5.5 0 0 1 0-1h2.688C13.979 10 15 8.988 15 7.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 2.825 10.328 1 8 1a4.53 4.53 0 0 0-2.941 1.1c-.757.652-1.153 1.438-1.153 2.055v.448l-.445.049C2.064 4.805 1 5.952 1 7.318 1 8.785 2.23 10 3.781 10H6a.5.5 0 0 1 0 1H3.781C1.708 11 0 9.366 0 7.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383"/>
+                                        <path fill-rule="evenodd" d="M7.646 4.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 5.707V14.5a.5.5 0 0 1-1 0V5.707L5.354 7.854a.5.5 0 1 1-.708-.708z"/>
+                                    </svg>
+                                    <p class="mb-0"><strong>Перетащите файлы сюда</strong> (спецификации, фото)</p>
+                                </div>
+                                <input type="file" multiple hidden id="file-input">
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button class="btn btn-primary btn-lg px-5 fw-bold shadow">ОТПРАВИТЬ В СЗТК</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="mb-4 text-center text-lg-start">
+    <a href="/" style="display: inline-block; text-decoration: none;">
+        <img src="/img/logo-sztk.png" alt="СЗТК" style="height: 60px; width: auto; display: block;">
+    </a>
+</div>
+                <p>ООО "СЗТК"<br>Общество с Ограниченной Ответственностью<br>“Cеверо-Западная Технологическая Компания”</p>
+                <p class="mt-4">Санкт-Петербург<br>Тел: <strong>8 812 9494908</strong><br>Email: <a href="mailto:info@sztk.org" class="text-warning fw-bold">info@sztk.org</a></p>
+            </div>
+            
+            <div class="col-md-3">
+                <h5>Услуги</h5>
+                <a href="/services/equipment" class="footer-link">Продажа оборудования</a>
+                <a href="/services/spare-parts" class="footer-link">Запасные части</a>
+                <a href="/services/modernization" class="footer-link">Модернизация производств</a>
+                <a href="/services/engineering" class="footer-link">Решения под ключ (Инжиниринг)</a>
+                <a href="/services/ai-solutions" class="footer-link">Решения при поддержке AI</a>
+                <a href="/services/service-support" class="footer-link">Сервис и техподдержка</a>
+            </div>
+
+            <div class="col-md-3">
+                <h5>Бренды (500+)</h5>
+                <a href="/brands/sidel" class="footer-link">Sidel</a>
+                <a href="/brands/tetra-pak" class="footer-link">Tetra Pak</a>
+                <a href="/brands/gea" class="footer-link">GEA</a>
+                <a href="/brands/spirax-sarco" class="footer-link">Spirax Sarco</a>
+                <a href="/brands/interpump" class="footer-link">Interpump</a>
+                <a href="/brands/endress-hauser" class="footer-link">Endress+Hauser</a>
+                <a href="/brands" class="footer-link fw-bold text-white">Весь каталог брендов →</a>
+            </div>
+
+            <div class="col-md-2">
+                <h5>Компания</h5>
+                <a href="/" class="footer-link">Главная</a>
+                <a href="/about" class="footer-link">О компании</a>
+                <a href="#contact" class="footer-link">Запрос цены</a>
+                <a href="/contacts" class="footer-link">Контакты</a>
+                <a href="/news" class="footer-link">Новости</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom text-center">
+            <p class="text-white-50 small mb-0">&copy; 2026 ООО "СЗТК". Инженерное обеспечение и предиктивная аналитика для промышленности. Санкт-Петербург.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    
+    // Клик по зоне открывает выбор файла
+    dropZone.onclick = () => fileInput.click();
+    
+    // Визуальные эффекты Drag & Drop
+    dropZone.ondragover = (e) => { 
+        e.preventDefault(); 
+        dropZone.classList.add('dragover');
+    };
+    
+    dropZone.ondragleave = () => { 
+        dropZone.classList.remove('dragover');
+    };
+    
+    dropZone.ondrop = (e) => { 
+        e.preventDefault(); 
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if(files.length > 0) {
+            dropZone.innerHTML = `<div class="text-success fw-bold"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-check-circle mb-2" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg><br>Файлы приняты (${files.length})</div>`;
+        }
+    };
+
+    // Обработка выбора через клик
+    fileInput.onchange = () => {
+        if(fileInput.files.length > 0) {
+            dropZone.innerHTML = `<div class="text-success fw-bold"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-check-circle mb-2" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg><br>Файлы выбраны (${fileInput.files.length})</div>`;
+        }
+    };
+</script>
+</body>
+</html>

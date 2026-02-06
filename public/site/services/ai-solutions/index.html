@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI решения для промышленности | СЗТК — Предиктивная аналитика и нейросети</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --blue-corp: #003366; --blue-light: #004a99; --accent-yellow: #ffc107; --ai-gradient: linear-gradient(135deg, #003366 0%, #001a33 100%); }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; color: #333; }
+        .navbar { background-color: var(--blue-corp) !important; padding: 15px 0; }
+        .logo-placeholder { width: 130px; height: 50px; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--blue-corp); border-radius: 4px; text-decoration: none; }
+        .nav-link { font-weight: 500; color: rgba(255,255,255,0.9) !important; }
+        .nav-btn-yellow { background-color: var(--accent-yellow) !important; color: #000 !important; font-weight: 700 !important; border-radius: 5px; transition: 0.3s; }
+        
+        .hero-ai { background: var(--ai-gradient); padding: 120px 0; color: #fff; position: relative; overflow: hidden; }
+        .hero-ai::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://www.transparenttextures.com/patterns/circuit-board.png'); opacity: 0.1; }
+        
+        .section-title { color: var(--blue-corp); font-weight: 800; border-left: 5px solid var(--accent-yellow); padding-left: 20px; margin: 40px 0 25px; }
+        .ai-card { border: none; border-radius: 15px; background: #f8f9fa; padding: 40px; transition: 0.4s; height: 100%; border-bottom: 4px solid transparent; }
+        .ai-card:hover { transform: translateY(-10px); border-color: var(--accent-yellow); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        .internal-link { color: var(--blue-light); text-decoration: underline; font-weight: 600; }
+        .tech-stack { background: #001a33; color: #fff; padding: 60px 0; border-radius: 30px; }
+        .badge-ai { background: rgba(255, 193, 7, 0.2); color: var(--accent-yellow); padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; margin-bottom: 15px; display: inline-block; }
+
+        footer { background: #0b1622; color: #fff; padding: 80px 0 20px; }
+        footer h5 { color: var(--accent-yellow); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; font-size: 1rem; }
+        footer .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 10px; transition: 0.3s; }
+        footer .footer-link:hover { color: #fff; padding-left: 5px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+    <img src="/img/logo-sztk.png" alt="СЗТК" style="height: 50px; width: auto; display: block;">
+</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link px-3" href="/">Главная</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="/about">О компании</a></li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Услуги</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="/services/equipment">Оборудование и запчасти</a></li>
+                        <li><a class="dropdown-item" href="/services/modernization">Модернизация производств</a></li>
+                        <li><a class="dropdown-item" href="/services/engineering">Инжиниринг</a></li>
+                        <li><a class="dropdown-item fw-bold" href="/services/ai-solutions">Решения с AI</a></li>
+                        <li><a class="dropdown-item" href="/services/service-support">Сервис и техподдержка</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Бренды</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="/brands/sidel">Sidel</a></li>
+                        <li><a class="dropdown-item" href="/brands/tetra-pak">Tetra Pak</a></li>
+                        <li><a class="dropdown-item" href="/brands/gea">GEA</a></li>
+                        <li><a class="dropdown-item" href="/brands/spirax-sarco">Spirax Sarco</a></li>
+                        <li><a class="dropdown-item fw-bold text-primary" href="/brands">Все 500+ брендов</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-lg-4"><a class="nav-link nav-btn-yellow px-4 shadow-sm" href="#contact">Запрос цены</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-ai">
+    <div class="container text-center">
+        <div class="badge-ai">INDUSTRY 4.0</div>
+        <h1 class="display-3 fw-bold mb-4">Интеллектуальное производство (AI)</h1>
+        <p class="lead mb-0 mx-auto" style="max-width: 800px;">Переход от реактивного обслуживания к предиктивному управлению. Мы внедряем нейросети в ДНК вашей промышленности.</p>
+    </div>
+</header>
+
+<main class="py-5">
+    <div class="container">
+        <section class="mb-5">
+            <h2 class="section-title">Цифровой интеллект на службе инженерии</h2>
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <p>Искусственный интеллект в понимании СЗТК — это не просто чат-бот, а сложная система анализа временных рядов и данных с датчиков в реальном времени. В рамках комплексного <a href="/services/engineering" class="internal-link">инжиниринга</a>, мы интегрируем AI-модули, которые обучаются на специфике ваших линий розлива <strong>Sidel</strong> или гомогенизаторов <strong>GEA</strong>.</p>
+                    <p>Основная проблема современного производства — скрытые деградации узлов. Подшипник может выглядеть исправным, но микровибрации, неразличимые человеческим ухом, уже сигнализируют о поломке через 48 часов. Наши алгоритмы выявляют эти паттерны, предотвращая аварийную остановку.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-4 bg-light rounded-4">
+                        <h5 class="fw-bold">Ключевые преимущества внедрения:</h5>
+                        <ul class="mt-3">
+                            <li class="mb-2"><strong>Снижение OPEX на 20%:</strong> Оптимизация циклов замены <a href="/services/equipment" class="internal-link">запасных частей</a>.</li>
+                            <li class="mb-2"><strong>Нулевой простой:</strong> Ремонт планируется в технологические окна, а не когда "все сломалось".</li>
+                            <li class="mb-2"><strong>Контроль качества:</strong> Машинное зрение анализирует продукцию на ленте, исключая человеческий фактор.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="ai-card">
+                    <h4 class="fw-bold h5">Предиктивное обслуживание</h4>
+                    <p class="small text-muted">Мы устанавливаем сеть высокочувствительных сенсоров на критические узлы. AI анализирует данные и строит кривую износа. Это идеальное дополнение к <a href="/services/modernization" class="internal-link">модернизации оборудования</a>, превращающее старые станки в "умные" системы.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ai-card">
+                    <h4 class="fw-bold h5">Оптимизация энергопотребления</h4>
+                    <p class="small text-muted">Нейросети находят баланс между нагрузкой и потреблением ресурсов (пар, электричество, вода). Интеграция с компонентами <a href="/brands/spirax-sarco" class="internal-link">Spirax Sarco</a> позволяет экономить до 15% на энергоресурсах.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ai-card">
+                    <h4 class="fw-bold h5">Computer Vision (Зрение)</h4>
+                    <p class="small text-muted">Автоматизированная проверка герметичности упаковки <strong>Tetra Pak</strong> и качества наклеивания этикетки. AI видит дефекты размером в 0.1 мм при скорости линии 40 000 ед/час.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="tech-stack px-4 px-md-5 mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h2 class="text-warning fw-bold mb-4">Технологический стек СЗТК</h2>
+                    <p>Мы не используем обл��чные решения зарубежных вендоров, которые могут быть отключены. Весь вычислительный контур (Edge Computing) разворачивается непосредственно на территории вашего предприятия. Это обеспечивает:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">🛡️ <strong>Безопасность данных:</strong> Производственные параметры не покидают периметр завода.</li>
+                        <li class="mb-2">⚡ <strong>Мгновенную реакцию:</strong> Время отклика системы составляет менее 10 мс.</li>
+                        <li class="mb-2">☁️ <strong>Автономность:</strong> Система работает без доступа к внешнему интернету.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5">
+                    <div class="p-4 border border-secondary rounded-4">
+                        <code class="text-info">
+                            // AI Model Analysis Sample<br>
+                            if (vibration_index > threshold) {<br>
+                            &nbsp;&nbsp;alert("Bearing degradation detected");<br>
+                            &nbsp;&nbsp;order_part("/services/equipment");<br>
+                            &nbsp;&nbsp;schedule_maintenance();<br>
+                            }
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title text-center mx-auto">Этапы внедрения AI-системы</h2>
+        <div class="row g-5 py-4">
+            <div class="col-md-6">
+                <h5 class="fw-bold">1. Сбор и разметка данных</h5>
+                <p>Любой AI начинается с данных. Мы проводим <a href="/services/service-support" class="internal-link">аудит существующих систем</a> и устанавливаем логгеры данных на 2-4 недели, чтобы собрать "цифровой след" нормальной работы оборудования.</p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="fw-bold">2. Обучение модели</h5>
+                <p>Наши Data Scientists создают математическую модель, учитывающую физику процессов (давление, температуру, вязкость). Мы "скармливаем" нейросети исторические данные о прошлых поломках.</p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="fw-bold">3. Интеграция в SCADA</h5>
+                <p>Результаты работы AI выводятся в привычный интерфейс оператора. Система выдает не просто ошибку, а рекомендацию: "Замените клапан через 12 часов работы".</p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="fw-bold">4. Постоянное дообучение</h5>
+                <p>Производство меняется — меняется и AI. Мы обеспечиваем поддержку модели, чтобы она адаптировалась к новым видам сырья или режимам работы линии.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<section id="contact" class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <h2 class="section-title">Рассчитать проект автоматизации</h2>
+                <p class="mb-4">Внедрение AI — это инвестиция, которая окупается за первый год за счет ликвидации незапланированных простоев. Отправьте нам описание вашего парка оборудования, и мы подготовим концепцию цифрового мониторинга.</p>
+                <p><strong>Email:</strong> info@sztk.org<br><strong>Телефон:</strong> 8 812 9494908</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-lg p-4 p-md-5">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Имя</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Компания</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Ваша задача</label>
+                                <textarea class="form-control" rows="3" placeholder="Например: Предиктивный мониторинг линии розлива Sidel..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div id="drop-zone" class="border-2 border-dashed rounded-3 p-4 text-center mb-3" style="border: 2px dashed #ccc; cursor: pointer;">
+                                    <input type="file" id="file-input" multiple class="d-none">
+                                    <p class="small mb-0 text-muted">Загрузите спецификацию оборудования для анализа</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Запросить AI-аудит</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="mb-4 text-center text-lg-start">
+    <a href="/" style="display: inline-block; text-decoration: none;">
+        <img src="/img/logo-sztk.png" alt="СЗТК" style="height: 60px; width: auto; display: block;">
+    </a>
+</div>
+                <p>ООО "СЗТК"<br>Общество с Ограниченной Ответственностью<br>“Cеверо-Западная Технологическая Компания”</p>
+                <p class="mt-4">Санкт-Петербург<br>Тел: <strong>8 812 9494908</strong><br>Email: <a href="mailto:info@sztk.org" class="text-warning fw-bold">info@sztk.org</a></p>
+            </div>
+            <div class="col-md-3">
+                <h5>Услуги</h5>
+                <a href="/services/equipment" class="footer-link">Продажа оборудования</a>
+                <a href="/services/spare-parts" class="footer-link">Запасные части</a>
+                <a href="/services/modernization" class="footer-link">Модернизация производств</a>
+                <a href="/services/engineering" class="footer-link">Решения под ключ (Инжиниринг)</a>
+                <a href="/services/ai-solutions" class="footer-link">Решения при поддержке AI</a>
+                <a href="/services/service-support" class="footer-link">Сервис и техподдержка</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Бренды (500+)</h5>
+                <a href="/brands/sidel" class="footer-link">Sidel</a>
+                <a href="/brands/tetra-pak" class="footer-link">Tetra Pak</a>
+                <a href="/brands/gea" class="footer-link">GEA</a>
+                <a href="/brands/spirax-sarco" class="footer-link">Spirax Sarco</a>
+                <a href="/brands/interpump" class="footer-link">Interpump</a>
+                <a href="/brands/endress-hauser" class="footer-link">Endress+Hauser</a>
+                <a href="/brands" class="footer-link fw-bold text-white">Весь каталог брендов →</a>
+            </div>
+            <div class="col-md-2">
+                <h5>Компания</h5>
+                <a href="/" class="footer-link">Главная</a>
+                <a href="/about" class="footer-link">О компании</a>
+                <a href="#contact" class="footer-link">Запрос цены</a>
+                <a href="/contacts" class="footer-link">Контакты</a>
+                <a href="/news" class="footer-link">Новости</a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p class="text-white-50 small mb-0">&copy; 2026 ООО "СЗТК". Инженерное обеспечение и предиктивная аналитика для промышленности. Санкт-Петербург.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    dropZone.onclick = () => fileInput.click();
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.style.background = '#e1ecf7'; };
+    dropZone.ondragleave = () => { dropZone.style.background = 'transparent'; };
+    dropZone.ondrop = (e) => { e.preventDefault(); alert("Файлы приняты"); };
+</script>
+</body>
+</html>
