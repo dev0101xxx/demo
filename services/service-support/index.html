@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервис и техподдержка | СЗТК — Обслуживание промышленного оборудования</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --blue-corp: #003366; --blue-light: #004a99; --accent-yellow: #ffc107; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; color: #333; }
+        .navbar { background-color: var(--blue-corp) !important; padding: 15px 0; }
+        .logo-placeholder { width: 130px; height: 50px; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--blue-corp); border-radius: 4px; text-decoration: none; }
+        .nav-link { font-weight: 500; color: rgba(255,255,255,0.9) !important; }
+        .nav-btn-yellow { background-color: var(--accent-yellow) !important; color: #000 !important; font-weight: 700 !important; border-radius: 5px; transition: 0.3s; }
+        
+        .hero-service { background: linear-gradient(rgba(0,51,102,0.8), rgba(0,51,102,0.8)), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1920') center/cover; padding: 100px 0; color: #fff; }
+        .section-title { color: var(--blue-corp); font-weight: 800; border-left: 5px solid var(--accent-yellow); padding-left: 20px; margin: 40px 0 25px; }
+        
+        .service-card { border: 1px solid #eee; border-radius: 15px; padding: 35px; margin-bottom: 30px; background: #fff; transition: 0.3s; border-left: 5px solid var(--blue-corp); }
+        .service-card:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.1); transform: translateY(-5px); }
+        
+        .sla-box { background: #001a33; color: #fff; padding: 50px; border-radius: 25px; margin-top: 50px; }
+        .internal-link { color: var(--blue-light); text-decoration: underline; font-weight: 600; }
+
+        footer { background: #0b1622; color: #fff; padding: 80px 0 20px; }
+        footer h5 { color: var(--accent-yellow); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; font-size: 1rem; }
+        footer .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 10px; transition: 0.3s; }
+        footer .footer-link:hover { color: #fff; padding-left: 5px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+    <img src="./img/logo-sztk.png" alt="СЗТК" style="height: 50px; width: auto; display: block;">
+</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link px-3" href="/">Главная</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="/about">О компании</a></li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Услуги</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="/services/equipment">Оборудование и запчасти</a></li>
+                        <li><a class="dropdown-item" href="/services/modernization">Модернизация производств</a></li>
+                        <li><a class="dropdown-item" href="/services/engineering">Инжиниринг</a></li>
+                        <li><a class="dropdown-item" href="/services/ai-solutions">Решения с AI</a></li>
+                        <li><a class="dropdown-item fw-bold" href="/services/service-support">Сервис и техподдержка</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Бренды</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="/brands/sidel">Sidel</a></li>
+                        <li><a class="dropdown-item" href="/brands/tetra-pak">Tetra Pak</a></li>
+                        <li><a class="dropdown-item" href="/brands/gea">GEA</a></li>
+                        <li><a class="dropdown-item" href="/brands/spirax-sarco">Spirax Sarco</a></li>
+                        <li><a class="dropdown-item fw-bold text-primary" href="/brands">Все 500+ брендов</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-lg-4"><a class="nav-link nav-btn-yellow px-4 shadow-sm" href="#contact">Запрос цены</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero-service">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold mb-4">Техническая поддержка и промышленный сервис</h1>
+        <p class="lead mb-0">Гарантия непрерывности вашего производства 24/7/365.</p>
+    </div>
+</header>
+
+<main class="py-5">
+    <div class="container">
+        <section class="mb-5">
+            <h2 class="section-title">Сервис как фундамент производства</h2>
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <p>Для современной промышленности сервис перестал быть просто "ремонтом по факту". Специалисты СЗТК реализуют концепцию <strong>Total Productive Maintenance (TPM)</strong>, где главная цель — достижение нулевого показателя аварийных остановок. Мы обеспечиваем полную поддержку парка оборудования от ведущих мировых брендов, включая <a href="/brands/sidel" class="internal-link">Sidel</a>, <a href="/brands/tetra-pak" class="internal-link">Tetra Pak</a> и <strong>Krones</strong>.</p>
+                    <p>Наши мобильные инженерные бригады оснащены диагностическим оборудованием последнего поколения, что позволяет проводить дефектовку узлов без полной разборки агрегатов. В сочетании с нашими <a href="/services/ai-solutions" class="internal-link">AI-решениями</a>, мы превращаем техническое обслуживание в прогнозируемый и прозрачный бизнес-процесс.</p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="bg-light p-4 rounded-4 border">
+                        <h5 class="fw-bold mb-3 text-blue">Объекты обслуживания:</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">✔️ Линии асептического розлива;</li>
+                            <li class="mb-2">✔️ Системы парораспределения <a href="/brands/spirax-sarco" class="internal-link">Spirax Sarco</a>;</li>
+                            <li class="mb-2">✔️ Гомогенизаторы и сепараторы <a href="/brands/gea" class="internal-link">GEA</a>;</li>
+                            <li class="mb-2">✔️ Системы промышленной автоматизации.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Форматы сервисного взаимодействия</h2>
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="service-card h-100">
+                    <h4 class="fw-bold">Аудит и дефектовка</h4>
+                    <p class="small text-muted">Глубокое обследование состояния оборудования с составлением "карты износа". Мы проверяем все: от механических зазоров до актуальности программного обеспечения контроллеров. Результатом аудита является детальный список необходимых <a href="/services/equipment" class="internal-link">запасных частей</a> и план работ.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="service-card h-100">
+                    <h4 class="fw-bold">Абонентское обслуживание (LTA)</h4>
+                    <p class="small text-muted">Long-Term Agreement — формат, при котором СЗТК берет на себя ответственность за работоспособность линии. Включает плановые визиты инженеров, онлайн-мониторинг и гарантированное время прибытия бригады при возникновении инцидента.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="service-card h-100">
+                    <h4 class="fw-bold">Аварийный выезд и ремонт</h4>
+                    <p class="small text-muted">Срочная техническая помощь при внезапных остановках. Благодаря собственному складу комплектующих, мы сокращаем время восстановления работоспособности в 2-3 раза по сравнению с официальными представительствами вендоров.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="service-card h-100">
+                    <h4 class="fw-bold">Шеф-монтаж и ПНР</h4>
+                    <p class="small text-muted">Если вы проводите <a href="/services/modernization" class="internal-link">модернизацию</a> или перенос производства, наши инженеры проконтролируют качество сборки и проведут финальную настройку систем автоматизации для выхода на проектные мощности.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sla-box">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold text-warning mb-4">Service Level Agreement (SLA)</h2>
+                    <p class="lead">Мы работаем по жестким стандартам качества, фиксируемым в договоре:</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2">📍 Реакция на заявку: <strong>до 2 часов</strong></li>
+                                <li class="mb-2">📍 Выезд инженера: <strong>в течение 24 часов</strong></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2">📍 Удаленная поддержка: <strong>24/7</strong></li>
+                                <li class="mb-2">📍 Гарантия на работы: <strong>от 12 месяцев</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="display-1 fw-bold text-white-50">99.9%</div>
+                    <p class="h5">показатель UpTime наших клиентов</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-5 pt-5 border-top">
+            <h2 class="section-title">Обучение технического персонала</h2>
+            <p>Эффективность оборудования на 50% зависит от квалификации операторов. СЗТК проводит практические тренинги для ваших сотрудников. Мы обучаем правилам ежедневного обслуживания, основам диагностики и безопасной эксплуатации сложных узлов <strong>Sidel</strong> и <strong>Tetra Pak</strong>. Это снижает риск поломок из-за "человеческого фактора" и повышает культуру производства.</p>
+        </section>
+    </div>
+</main>
+
+<section id="contact" class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <h2 class="section-title">Запросить сервисную поддержку</h2>
+                <p class="mb-4">Требуется срочный ремонт или плановое ТО? Оставьте заявку, и наш сервисный инженер свяжется с вами для уточнения деталей и формирования сметы.</p>
+                <div class="mt-4">
+                    <p class="fw-bold mb-1">Горячая линия сервиса:</p>
+                    <h3 class="text-primary fw-bold">8 812 9494908</h3>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-lg p-4 p-md-5">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">ФИО</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Предприятие</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Описание проблемы / Тип оборудования</label>
+                                <textarea class="form-control" rows="3" placeholder="Укажите бренд оборудования и характер неисправности..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div id="drop-zone" class="border-2 border-dashed rounded-3 p-4 text-center mb-3" style="border: 2px dashed #ccc; cursor: pointer;">
+                                    <p class="small mb-0 text-muted">Прикрепите фото шильдика или список ошибок с экрана</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Вызвать инженера</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="mb-4 text-center text-lg-start">
+    <a href="/" style="display: inline-block; text-decoration: none;">
+        <img src="./img/logo-sztk.png" alt="СЗТК" style="height: 60px; width: auto; display: block;">
+    </a>
+</div>
+                <p>ООО "СЗТК"<br>Общество с Ограниченной Ответственностью<br>“Cеверо-Западная Технологическая Компания”</p>
+                <p class="mt-4">Санкт-Петербург<br>Тел: <strong>8 812 9494908</strong><br>Email: <a href="mailto:info@sztk.org" class="text-warning fw-bold">info@sztk.org</a></p>
+            </div>
+            <div class="col-md-3">
+                <h5>Услуги</h5>
+                <a href="/services/equipment" class="footer-link">Продажа оборудования</a>
+                <a href="/services/spare-parts" class="footer-link">Запасные части</a>
+                <a href="/services/modernization" class="footer-link">Модернизация производств</a>
+                <a href="/services/engineering" class="footer-link">Решения под ключ (Инжиниринг)</a>
+                <a href="/services/ai-solutions" class="footer-link">Решения при поддержке AI</a>
+                <a href="/services/service-support" class="footer-link">Сервис и техподдержка</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Бренды (500+)</h5>
+                <a href="/brands/sidel" class="footer-link">Sidel</a>
+                <a href="/brands/tetra-pak" class="footer-link">Tetra Pak</a>
+                <a href="/brands/gea" class="footer-link">GEA</a>
+                <a href="/brands/spirax-sarco" class="footer-link">Spirax Sarco</a>
+                <a href="/brands/interpump" class="footer-link">Interpump</a>
+                <a href="/brands/endress-hauser" class="footer-link">Endress+Hauser</a>
+                <a href="/brands" class="footer-link fw-bold text-white">Весь каталог брендов →</a>
+            </div>
+            <div class="col-md-2">
+                <h5>Компания</h5>
+                <a href="/" class="footer-link">Главная</a>
+                <a href="/about" class="footer-link">О компании</a>
+                <a href="#contact" class="footer-link">Запрос цены</a>
+                <a href="/contacts" class="footer-link">Контакты</a>
+                <a href="/news" class="footer-link">Новости</a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p class="text-white-50 small mb-0">&copy; 2026 ООО "СЗТК". Инженерное обеспечение и предиктивная аналитика для промышленности. Санкт-Петербург.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

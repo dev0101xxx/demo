@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оборудование и запчасти | СЗТК — Sidel, Tetra Pak, GEA, Spirax Sarco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --blue-corp: #003366; --blue-light: #004a99; --accent-yellow: #ffc107; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; color: #333; }
+        .navbar { background-color: var(--blue-corp) !important; padding: 15px 0; }
+        .logo-placeholder { width: 130px; height: 50px; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--blue-corp); border-radius: 4px; text-decoration: none; }
+        .nav-link { font-weight: 500; color: rgba(255,255,255,0.9) !important; }
+        .nav-btn-yellow { background-color: var(--accent-yellow) !important; color: #000 !important; font-weight: 700 !important; border-radius: 5px; transition: 0.3s; }
+        
+        .service-hero { background: linear-gradient(rgba(0,51,102,0.9), rgba(0,51,102,0.9)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1920') center/cover; padding: 100px 0; color: #fff; }
+        .section-title { color: var(--blue-corp); font-weight: 700; position: relative; padding-bottom: 15px; margin-bottom: 30px; }
+        .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 60px; height: 4px; background: var(--accent-yellow); }
+        
+        .info-block { border-left: 4px solid var(--blue-corp); padding-left: 20px; margin-bottom: 40px; }
+        .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 30px; }
+        .brand-item { background: #f8f9fa; border: 1px solid #eee; padding: 10px; text-align: center; font-weight: 600; font-size: 0.9rem; color: #555; }
+
+        footer { background: #0b1622; color: #fff; padding: 80px 0 20px; }
+        footer h5 { color: var(--accent-yellow); font-weight: 700; margin-bottom: 25px; text-transform: uppercase; font-size: 1rem; }
+        footer .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 10px; transition: 0.3s; }
+        footer .footer-link:hover { color: #fff; padding-left: 5px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+    <img src="./img/logo-sztk.png" alt="СЗТК" style="height: 50px; width: auto; display: block;">
+</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link px-3" href="/">Главная</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="/about">О компании</a></li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Услуги</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item fw-bold" href="/services/equipment">Оборудование и запчасти</a></li>
+                        <li><a class="dropdown-item" href="/services/modernization">Модернизация производств</a></li>
+                        <li><a class="dropdown-item" href="/services/engineering">Инжиниринг</a></li>
+                        <li><a class="dropdown-item" href="/services/ai-solutions">Решения с AI</a></li>
+                        <li><a class="dropdown-item" href="/services/service-support">Сервис и техподдержка</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown px-2">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Бренды</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="/brands/sidel">Sidel</a></li>
+                        <li><a class="dropdown-item" href="/brands/tetra-pak">Tetra Pak</a></li>
+                        <li><a class="dropdown-item" href="/brands/gea">GEA</a></li>
+                        <li><a class="dropdown-item" href="/brands/spirax-sarco">Spirax Sarco</a></li>
+                        <li><a class="dropdown-item fw-bold text-primary" href="/brands">Все 500+ брендов</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-lg-4"><a class="nav-link nav-btn-yellow px-4 shadow-sm" href="#contact">Запрос цены</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="service-hero text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Комплексные поставки оборудования</h1>
+        <p class="lead mb-4">Более 15 000 артикулов оригинальных запчастей и высокотехнологичных агрегатов в наличии и под заказ.</p>
+        <a href="#contact" class="btn btn-warning btn-lg fw-bold px-5 py-3">Получить спецификацию</a>
+    </div>
+</header>
+
+<main class="py-5">
+    <div class="container">
+        <div class="row g-5 mb-5">
+            <div class="col-lg-7">
+                <h2 class="section-title">Промышленное снабжение нового уровня</h2>
+                <p>ООО «СЗТК» обеспечивает предприятия пищевой, фармацевтической и химической промышленности полным спектром комплектующих. Мы специализируемся на критически важных узлах, выход из строя которых ведет к остановке всей производственной линии. Наша цель — не просто продать деталь, а минимизировать Total Cost of Ownership (TCO) для нашего клиента.</p>
+                <div class="info-block">
+                    <h5 class="fw-bold">Гарантированная подлинность</h5>
+                    <p class="small">Мы работаем напрямую с заводами-изготовителями и проверенными дистрибьюторскими сетями Европы и Азии, что исключает попадание контрафакта на ваше производство.</p>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 bg-light rounded-4 shadow-sm">
+                    <h4 class="fw-bold mb-3 text-blue">Ключевые бренды</h4>
+                    <div class="brand-grid">
+                        <div class="brand-item">SIDEL</div>
+                        <div class="brand-item">TETRA PAK</div>
+                        <div class="brand-item">GEA</div>
+                        <div class="brand-item">KRONES</div>
+                        <div class="brand-item">FESTO</div>
+                        <div class="brand-item">ABB</div>
+                        <div class="brand-item">SEW-EURODRIVE</div>
+                        <div class="brand-item">DANFOSS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <h2 class="section-title text-center mx-auto">Категории поставляемой продукции</h2>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <h5 class="fw-bold text-primary">Электроника и КИПиА</h5>
+                    <p class="small">Датчики давления, расходомеры, частотные преобразователи и контроллеры PLC. Мы поставляем продукцию Siemens, Endress+Hauser, Omron и Schneider Electric с обновленным ПО и гарантией совместимости.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <h5 class="fw-bold text-primary">Механические узлы</h5>
+                    <p class="small">Подшипниковые узлы SKF, приводные ремни, захваты выдувных машин Sidel, уплотнения для гомогенизаторов GEA. В наличии ремкомплекты для планового ТО каждые 2000/4000/8000 часов.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <h5 class="fw-bold text-primary">Гидравлика и Пневматика</h5>
+                    <p class="small">Пневмоострова Festo, гидронасосы Interpump, клапаны Alfa Laval. Обеспечиваем подбор аналогов в рамках программ импортозамещения без потери производительности системы.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center mb-5 py-5 bg-dark text-white rounded-5 px-4 mx-1">
+            <div class="col-lg-6">
+                <h2 class="fw-bold text-warning mb-4">Логистическое превосходство</h2>
+                <ul class="list-unstyled">
+                    <li class="mb-3">✅ <strong>Срок поставки от 5 дней:</strong> Собственные консолидационные склады позволяют сократить время ожидания.</li>
+                    <li class="mb-3">✅ <strong>Параллельный импорт:</strong> Налаженные каналы поставок оригинальных запчастей брендов, временно ограничивших работу в РФ.</li>
+                    <li class="mb-3">✅ <strong>Технический аудит:</strong> Перед заказом наши инженеры могут провести дефектовку вашего оборудования для уточнения парт-номеров.</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="display-1 fw-bold text-white-50">24/7</div>
+                <p class="h4">Оперативная обработка аварийных заявок</p>
+            </div>
+        </div>
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-4">Алгоритм работы</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="h1 text-warning">01</div>
+                    <h6>Заявка</h6>
+                    <p class="small text-muted">Присылаете парт-номер или фото шильдика</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="h1 text-warning">02</div>
+                    <h6>Подбор</h6>
+                    <p class="small text-muted">Проверяем склад и предлагаем цену</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="h1 text-warning">03</div>
+                    <h6>Договор</h6>
+                    <p class="small text-muted">Фиксируем сроки и условия оплаты</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="h1 text-warning">04</div>
+                    <h6>Доставка</h6>
+                    <p class="small text-muted">Привозим деталь прямо в ваш цех</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="mb-4 text-center text-lg-start">
+    <a href="/" style="display: inline-block; text-decoration: none;">
+        <img src="./img/logo-sztk.png" alt="СЗТК" style="height: 60px; width: auto; display: block;">
+    </a>
+</div>
+                <p>ООО "СЗТК"<br>Общество с Ограниченной Ответственностью<br>“Cеверо-Западная Технологическая Компания”</p>
+                <p class="mt-4">Санкт-Петербург<br>Тел: <strong>8 812 9494908</strong><br>Email: <a href="mailto:info@sztk.org" class="text-warning fw-bold">info@sztk.org</a></p>
+            </div>
+            <div class="col-md-3">
+                <h5>Услуги</h5>
+                <a href="/services/equipment" class="footer-link">Продажа оборудования</a>
+                <a href="/services/spare-parts" class="footer-link">Запасные части</a>
+                <a href="/services/modernization" class="footer-link">Модернизация производств</a>
+                <a href="/services/engineering" class="footer-link">Решения под ключ (Инжиниринг)</a>
+                <a href="/services/ai-solutions" class="footer-link">Решения при поддержке AI</a>
+                <a href="/services/service-support" class="footer-link">Сервис и техподдержка</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Бренды (500+)</h5>
+                <a href="/brands/sidel" class="footer-link">Sidel</a>
+                <a href="/brands/tetra-pak" class="footer-link">Tetra Pak</a>
+                <a href="/brands/gea" class="footer-link">GEA</a>
+                <a href="/brands/spirax-sarco" class="footer-link">Spirax Sarco</a>
+                <a href="/brands/interpump" class="footer-link">Interpump</a>
+                <a href="/brands/endress-hauser" class="footer-link">Endress+Hauser</a>
+                <a href="/brands" class="footer-link fw-bold text-white">Весь каталог брендов →</a>
+            </div>
+            <div class="col-md-2">
+                <h5>Компания</h5>
+                <a href="/" class="footer-link">Главная</a>
+                <a href="/about" class="footer-link">О компании</a>
+                <a href="#contact" class="footer-link">Запрос цены</a>
+                <a href="/contacts" class="footer-link">Контакты</a>
+                <a href="/news" class="footer-link">Новости</a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p class="text-white-50 small mb-0">&copy; 2026 ООО "СЗТК". Инженерное обеспечение и предиктивная аналитика для промышленности. Санкт-Петербург.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>	
